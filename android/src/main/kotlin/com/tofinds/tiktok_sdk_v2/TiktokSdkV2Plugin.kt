@@ -126,6 +126,12 @@ class TiktokSdkV2Plugin: FlutterPlugin, MethodCallHandler, ActivityAware, Plugin
 
 
   private fun handleAuthResponseFromIntent(intent: Intent): Boolean {
+    // Check if authApi is initialized before accessing it
+    if (!::authApi.isInitialized) {
+      Log.w("TikTokSdkV2Plugin", "authApi not initialized yet, ignoring intent")
+      return false
+    }
+
     authApi.getAuthResponseFromIntent(intent, redirectUrl = redirectUrl)?.let {
       val authCode = it.authCode
       if (authCode.isNotEmpty()) {
